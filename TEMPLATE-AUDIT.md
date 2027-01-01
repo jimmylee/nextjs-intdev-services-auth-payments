@@ -132,7 +132,7 @@ A `.env.example` file is included with comments explaining what the keys are for
 
 1. **Minimal dependencies** — Only 3 runtime deps. No version hell, no supply chain risk, no bundle bloat.
 2. **Consistent patterns** — All API calls go through `getData()`, all components follow the same structure, all styling uses CSS Modules.
-3. **Working auth modal** — Full sign-in/sign-out flow with email, Google, Apple, and Bluesky ready to go.
+3. **Working auth modal** — Full sign-in/sign-out flow with email, Google, and Apple ready to go.
 4. **Theme system** — 5 built-in themes with CSS custom properties. Easy to extend.
 5. **Component library** — Button, Input, TextArea, Select, Checkbox, ActionItem, Loader, Navigation, modals — covers most form needs.
 6. **Server-side session validation** — `getServerSideProps` + `Server.setup()` is a solid pattern for authenticated pages.
@@ -149,7 +149,7 @@ A `.env.example` file is included with comments explaining what the keys are for
 | Feature                        | UI  | Query Function      | Working         |
 | ------------------------------ | --- | ------------------- | --------------- |
 | Email/password auth            | Yes | Yes                 | Yes             |
-| OAuth (Google, Apple, Bluesky) | Yes | N/A (redirect)      | Yes (with keys) |
+| OAuth (Google, Apple) | Yes | N/A (redirect)      | Yes (with keys) |
 | Sign out                       | Yes | N/A (cookie remove) | Yes             |
 | Password recovery              | Yes | Yes                 | Yes (with keys) |
 | View pricing tiers             | Yes | N/A (static)        | Yes             |

@@ -61,7 +61,7 @@ system/                 → Reusable design system components
   │   ├── ModalForgotPassword.tsx → Password recovery modal
   │   └── ModalNavigation.tsx     → Mobile nav / font picker modal
   ├── svg/              → SVG icon components
-  │   └── social/       → OAuth provider icons (Google, Apple, Bluesky, X)
+  │   └── social/       → OAuth provider icons (Google, Apple, X)
   ├── typography/       → Text components (H1-H6, P, SubTitle, etc.)
   │   ├── index.tsx     → General typography
   │   └── forms.tsx     → Form-specific typography (FormHeading, InputLabel, etc.)
@@ -224,14 +224,13 @@ Multiples of 4: `4px, 6px, 8px, 12px, 16px, 24px, 32px, 48px, 64px, 128px`. Most
 6. Client stores the key in a `sitekey` cookie via `Cookies.set('sitekey', key, { secure: true })`
 7. Page reloads; `getServerSideProps` reads the cookie and calls `PUT /api/users/viewer` to validate the session
 
-### OAuth (Google, Apple, Bluesky)
+### OAuth (Google, Apple)
 
 1. User clicks an OAuth button in `ModalAuthentication`
 2. Browser navigates to `https://api.internet.dev/authenticate-{provider}?domain={OAUTH_REDIRECT_SIGNATURE}`
 3. After provider auth, the API encrypts the user's API key and redirects to `/oauth?key={encrypted}`
-4. `oauth.tsx` decrypts the key server-side using `Server.decrypt()`
-5. Client stores the decrypted key in the `sitekey` cookie
-6. Browser redirects to `/`
+4. `oauth.tsx` calls `Server.readSignInToken()`, which accepts only a working API key
+5. The server sets the `sitekey` cookie and redirects to `/`. Never return the decrypted value in page props or HTML: that lets anyone decrypt text of their choosing
 
 ### Session Validation (Server-Side)
 

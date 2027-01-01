@@ -7,7 +7,6 @@ import * as Utilities from '@common/utilities';
 
 import ActionItem from '@system/ActionItem';
 import Apple from '@root/system/svg/social/Apple';
-import Bluesky from '@system/svg/social/Bluesky';
 import Button from '@system/Button';
 import Cookies from '@modules/cookies';
 import Google from '@system/svg/social/Google';
@@ -27,8 +26,6 @@ const ModalAuthentication: ModalComponent<ModalAuthenticationProps> = (props) =>
   const [email, setEmail] = React.useState<string>('');
   const [password, setPassword] = React.useState<string>('');
   const [loading, setLoading] = React.useState<boolean>(false);
-  const [showHandleInput, setShowHandleInput] = React.useState<boolean>(false);
-  const [blueskyHandle, setBlueskyHandle] = React.useState<string>('');
 
   const modals = useModals();
 
@@ -125,23 +122,6 @@ const ModalAuthentication: ModalComponent<ModalAuthenticationProps> = (props) =>
             <Button loading={loading} href={`https://api.internet.dev/authenticate-apple?domain=${Constants.OAUTH_REDIRECT_SIGNATURE}`} style={{ marginTop: 16, width: '100%' }}>
               <Apple height="16px" style={{ marginRight: 12 }} /> Sign in with Apple
             </Button>
-          )}
-          {loading || showHandleInput ? null : (
-            <Button onClick={() => setShowHandleInput(true)} style={{ marginTop: 16, width: '100%' }}>
-              <Bluesky height="16px" style={{ marginRight: 12, color: '#0A7AFF' }} /> Sign in with Bluesky
-            </Button>
-          )}
-          {showHandleInput && (
-            <div style={{ marginTop: 24 }}>
-              <InputLabel>Enter your Bluesky handle:</InputLabel>
-              <Input value={blueskyHandle} onChange={(e) => setBlueskyHandle(e.target.value)} placeholder="e.g., @yourhandle.bsky.social" style={{ width: '100%', marginTop: 8 }} />
-              <Button
-                href={`https://api.internet.dev/authenticate-bluesky?domain=${Constants.OAUTH_REDIRECT_SIGNATURE}&handle=${encodeURIComponent(blueskyHandle)}`}
-                style={{ marginTop: 16, width: '100%' }}
-              >
-                Submit
-              </Button>
-            </div>
           )}
         </div>
       </OutsideElementEvent>

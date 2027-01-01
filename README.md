@@ -4,7 +4,7 @@ The official starter template for building applications on the [Internet Develop
 
 ### What's Included
 
-- **Authentication** — Email/password login and account creation, OAuth (Google, Apple, Bluesky), session management via cookies, password recovery
+- **Authentication** — Email/password login and account creation, OAuth (Google, Apple), session management via cookies, password recovery
 - **Payments** — Stripe subscription tiers (Free, Professional, Co-working, Partner), payment method management, direct charges
 - **File Uploads** — S3 and Google Cloud Storage via presigned URLs (15MB max)
 - **Content** — Documents and posts/threads CRUD operations

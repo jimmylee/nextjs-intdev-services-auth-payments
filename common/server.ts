@@ -124,3 +124,21 @@ export async function tryKeyWithoutCookie(key): Promise<{ sessionKey?: any; view
 
   return { sessionKey: key, viewer };
 }
+
+const API_KEY_PATTERN = /^INT-[0-9a-f-]{23}-DEV-[0-9a-f-]{23}$/;
+
+// NOTE(@jimmylee)
+// Every rejected value gives the same answer, so a caller cannot learn what a
+// value decrypts to or how it failed.
+export async function readSignInToken(token: unknown): Promise<string | null> {
+  if (typeof token !== 'string' || !/^(?:[0-9a-f]{2}){1,128}$/i.test(token)) return null;
+
+  try {
+    const key = decrypt(token);
+    if (!key || !API_KEY_PATTERN.test(key)) return null;
+    const viewer = (await tryKeyWithoutCookie(key)).viewer;
+    return viewer ? key : null;
+  } catch (e) {
+    return null;
+  }
+}
